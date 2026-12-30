@@ -148,7 +148,7 @@ import { resolveProductImageUrls } from "./lib/productImages";
 import { consumerCopy, requiresSafetyReview } from "./lib/catalogCopy";
 import { selectCatalog, splitCartKey, hasRequiredOptions } from "./lib/storefrontSafety";
 import { parsePricingPolicy, parseCartStorage, chooseCheckoutStorefront, cartQuantityLimit, cartEstimates, selectedOptionLabels, type PricingPolicy } from "./lib/storefrontUX";
-import { getCatalogIllustration, isCatalogIllustration } from "./lib/catalogIllustrations";
+import { isCatalogIllustration } from "./lib/catalogIllustrations";
 import "./styles.css";
 
 type Niche = "beauty" | "pets" | "home" | "fitness" | "automotive";
@@ -8906,10 +8906,8 @@ function getProductImages(product: Product, mediaAssets: MediaAsset[] = []) {
   const listingImages = getProductListingMedia(product, mediaAssets)
     .filter((asset) => asset.kind === "image")
     .map((asset) => asset.url);
-  // Concept images are reviewed separately; default to the honest placeholder in code-only builds.
-  const illustration = import.meta.env.VITE_ENABLE_CONCEPT_ASSETS === "true"
-    ? getCatalogIllustration(product.id, slugify(product.name), import.meta.env.BASE_URL) : undefined;
-  return resolveProductImageUrls(product.images, listingImages, normalizeMediaUrl, illustration || productPhotoPending);
+  // Catalog content is maintained in the admin/database, never inferred from repository assets.
+  return resolveProductImageUrls(product.images, listingImages, normalizeMediaUrl, productPhotoPending);
 }
 
 function ProductPhoto({ src, alt, eager = false }: { src: string; alt: string; eager?: boolean }) {
