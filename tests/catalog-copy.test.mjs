@@ -1,13 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { consumerCopy,catalogCustomerCopy,requiresSafetyReview } from "../src/lib/catalogCopy.ts";
-import { catalogIllustrationIds } from "../src/lib/catalogIllustrations.ts";
-test("customer copy covers all 38 original product IDs without generic duplication",()=>{
- assert.equal(Object.keys(catalogCustomerCopy).length,38);
- for(const id of catalogIllustrationIds) assert.ok(catalogCustomerCopy[id],id);
- assert.equal(new Set(Object.values(catalogCustomerCopy)).size,38);
- assert.match(consumerCopy({id:"ceramic-wax-spray",name:"Ceramic Wax Spray"}),/vehicle paint/);
- assert.match(consumerCopy({id:"dog-water-bottle",name:"Dog Water Bottle"}),/walks/);
+import { consumerCopy,requiresSafetyReview } from "../src/lib/catalogCopy.ts";
+test("generic catalog rendering uses current record, not hardcoded SKU copy",()=>{
+ assert.match(consumerCopy({id:"sample-product",name:"Example product"}),/Example product/);
+ assert.doesNotMatch(consumerCopy({id:"sample-product",name:"Replacement product"}),/Example product/);
 });
 test("unapproved research copy never overrides conservative product copy",()=>{
  assert.doesNotMatch(consumerCopy({id:"led-face-mask",name:"LED Face Mask",customerDescription:"unverified cure"}),/cure/);

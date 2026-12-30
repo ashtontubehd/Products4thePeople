@@ -16,23 +16,14 @@ test('listing-only primary photos are shown consistently, without duplicates', (
 test('explicit photo followed by duplicate media preserves product order', () => {
   assert.deepEqual(resolveProductImageUrls(['/uploads/p2.jpg', '/uploads/p.jpg'], ['/uploads/p.jpg', '/uploads/p3.jpg'], normalize, placeholder), ['/uploads/p2.jpg', '/uploads/p.jpg', '/uploads/p3.jpg']);
 });
-import { catalogIllustrationIds, getCatalogIllustration, isCatalogIllustration } from '../src/lib/catalogIllustrations.ts';
-import { existsSync } from 'node:fs';
-test('38 known optional catalog illustrations always carry the illustration marker', () => {
-  assert.equal(catalogIllustrationIds.size, 38);
-  for (const id of catalogIllustrationIds) {
-    const url = getCatalogIllustration(id, id, './');
-    assert.equal(url, `./catalog-illustrations/${id}.webp`);
-    assert.ok(isCatalogIllustration(url));
-    if (existsSync('public/catalog-illustrations')) assert.ok(existsSync(`public/catalog-illustrations/${id}.webp`));
-  }
-  assert.equal(getCatalogIllustration('unknown', 'unknown', './'), undefined);
-  assert.equal(getCatalogIllustration('ceramic-wax-spray', 'unrelated-name', './'), undefined);
-  assert.equal(isCatalogIllustration('/uploads/photo.webp'), false);
+import { isCatalogIllustration } from '../src/lib/catalogIllustrations.ts';
+test('legacy concept paths are labeled without a repository SKU mapping', () => {
+  assert.equal(isCatalogIllustration('./catalog-illustrations/example.webp'), true);
+  assert.equal(isCatalogIllustration('./draft-concepts/example.webp'), true);
+  assert.equal(isCatalogIllustration('/uploads/actual.webp'), false);
 });
-test('actual supplier photos win over the generated fallback', () => {
-  const illustration = getCatalogIllustration('dog-water-bottle', 'dog-water-bottle', './');
-  assert.deepEqual(resolveProductImageUrls(['/uploads/actual.jpg'], [], normalize, illustration), ['/uploads/actual.jpg']);
-  assert.deepEqual(resolveProductImageUrls(undefined, ['/uploads/listing.jpg'], normalize, illustration), ['/uploads/listing.jpg']);
-  assert.deepEqual(resolveProductImageUrls(undefined, [], normalize, illustration), [illustration]);
+test('actual attached photos win over pending image', () => {
+  assert.deepEqual(resolveProductImageUrls(['/uploads/actual.jpg'], [], normalize, placeholder), ['/uploads/actual.jpg']);
+  assert.deepEqual(resolveProductImageUrls(undefined, ['/uploads/listing.jpg'], normalize, placeholder), ['/uploads/listing.jpg']);
+  assert.deepEqual(resolveProductImageUrls(undefined, [], normalize, placeholder), [placeholder]);
 });
