@@ -15,7 +15,7 @@ Reference: https://www.instagram.com/reel/Df88-GlhZx9/ — observed vibecodingis
 | Image alt text | Product photos use descriptive title; AI concepts retain labels; lazy decode on card media. | Verify actual SKU photo plus helpful alt, not marketing claims. |
 | Structured data | Product + Offer matching live catalog and photo condition implemented. | Run Google Rich Results test and Merchant Center diagnostics. |
 | Core Web Vitals | Smaller JS by removing browser admin Medusa SDK; lazy card media, responsive layout and fixed image sizes. | Measure real LCP (target <=2.5s), INP (<=200ms), CLS (<=0.1) at 75th percentile on mobile/desktop; cannot claim pass without measurement. |
-| Fact checking | Draft metadata and 23 research products are unverified, unpublished and have separate concept illustrations. Remove fake counts, testimonials and unsupported claim defaults. | Confirm supplier identity, SKU photos, fulfillment terms, cost, stock, factual product descriptions and safety claims. |
+| Fact checking | Actual product metadata belongs in the store admin and must be verified before publication. Remove fake counts, testimonials and unsupported claim defaults. | Confirm supplier identity, SKU photos, fulfillment terms, cost, stock, factual product descriptions and safety claims. |
 | Business presence | Google Merchant Center and free listings prioritized. | Google Business Profile only if eligible through real in-person customer interaction. Online-only ecommerce ordinarily does not qualify. Never create a fictional storefront/address. |
 
 Official documentation:

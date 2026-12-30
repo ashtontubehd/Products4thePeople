@@ -1,5 +1,5 @@
 ## v1.26.1 — PR24 review hardening (candidate, not deployed)
-- Add independent CI, hardened production start, explicit tax gating, scoped upload limits, paid-stock shortage alerts/holds, owner refund runbook, and optional concept image review separation.
+- Add independent CI, hardened production start, explicit tax gating, scoped upload limits, paid-stock shortage alerts/holds, owner refund runbook, and catalog/admin separation.
 
 # Changelog
 
@@ -15,7 +15,7 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Added
 - Secure server-side admin sessions, sign-in rate limits, protected customer records and tokenized guest shipment tracking.
 - Signed Stripe webhook and shared return-page reconciliation, database idempotent order insert and real-stock settlement after confirmed live payment; review remains required.
-- Twelve more researched product drafts and separate concept visuals for internal sourcing review; 23 total draft candidates.
+- Keep catalog research and product records out of code review.
 - Google SEO checklist, canonical root and server-rendered approved links, meaningful unknown path 404.
 
 ### Fixed
@@ -29,7 +29,7 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Added
 - Owner-gated HTML catalog/product pages, canonical links, Product structured data, robots and sitemap, live ChatGPT JSONL and Google XML discovery feeds.
 - Modern responsive storefront style, clearer commerce disclosures and documented first-sale launch gate.
-- Eleven research product drafts prepared for review, with zero inventory and unverified supplier costs.
+- Product sourcing is maintained separately in the admin.
 
 ### Fixed
 - Configured PostgreSQL outages fail closed instead of routing catalog writes into a fallback database.
@@ -50,7 +50,7 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 - Use explicitly attached product photographs consistently across listing cards, quick views, galleries, related products, and wishlists; preserve variant image order.
-- Replace unrelated category stock-photo fallbacks with 38 distinct, clearly labeled generated product illustrations for matching seed products. Unknown products and failed image links use an honest pending-photo state.
+- Replace unrelated category stock-photo fallbacks with an honest pending-photo state.
 
 ## v1.24.0 - 2026-06-24
 
