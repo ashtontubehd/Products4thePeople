@@ -10,6 +10,7 @@ import {
   CreditCard,
   Database,
   Download,
+  ExternalLink,
   FileUp,
   Globe2,
   Heart,
@@ -147,7 +148,7 @@ import {
 import { resolveProductImageUrls } from "./lib/productImages";
 import { consumerCopy, requiresSafetyReview } from "./lib/catalogCopy";
 import { selectCatalog, splitCartKey, hasRequiredOptions } from "./lib/storefrontSafety";
-import { parsePricingPolicy, parseCartStorage, chooseCheckoutStorefront, cartQuantityLimit, cartEstimates, selectedOptionLabels, type PricingPolicy } from "./lib/storefrontUX";
+import { parsePricingPolicy, parseCartStorage, chooseCheckoutStorefront, cartQuantityLimit, cartEstimates, selectedOptionLabels, adminProductLinks, type PricingPolicy } from "./lib/storefrontUX";
 import { isCatalogIllustration } from "./lib/catalogIllustrations";
 import "./styles.css";
 
@@ -2041,7 +2042,9 @@ function App() {
                   </tr>
                 </thead>
                 <tbody>
-                  {filteredProducts.map((product) => (
+                  {filteredProducts.map((product) => {
+                    const links = adminProductLinks(product, isProductPublished(product) && isStorePublished(stores[product.subdomain]) && !requiresSafetyReview(product));
+                    return (
                     <tr key={product.id}>
                       <td>
                         <strong>{product.name}</strong>
@@ -2069,23 +2072,42 @@ function App() {
                       <td>{product.inventory}</td>
                       <td className="hook">{product.contentAngle}</td>
                       <td>
-                        <div className="row-actions">
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setEditingProduct(product);
-                              setIsFormOpen(true);
-                            }}
-                          >
-                            Edit
-                          </button>
-                          <button className="danger-button" type="button" onClick={() => deleteProduct(product.id)}>
-                            <Trash2 size={15} />
-                          </button>
+                        <div className="product-row-actions">
+                          <div className="product-row-links" aria-label={`${product.name} links`}>
+                            {links.supplierHref ? (
+                              <a href={links.supplierHref} target="_blank" rel="noopener noreferrer" aria-label={`${links.supplierLabel} – ${product.name}`}>
+                                <ExternalLink size={14} aria-hidden="true" /> {links.supplierLabel}
+                              </a>
+                            ) : (
+                              <button type="button" disabled title="Add a valid HTTPS supplier URL in Edit product.">View AliExpress</button>
+                            )}
+                            {links.storefrontHref ? (
+                              <a href={links.storefrontHref} target="_blank" rel="noopener noreferrer" aria-label={`View on P4TP – ${product.name}`}>
+                                <ExternalLink size={14} aria-hidden="true" /> View on P4TP
+                              </a>
+                            ) : (
+                              <button type="button" disabled title="This product is not publicly available.">View on P4TP</button>
+                            )}
+                          </div>
+                          <div className="row-actions">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setEditingProduct(product);
+                                setIsFormOpen(true);
+                              }}
+                            >
+                              Edit
+                            </button>
+                            <button className="danger-button" type="button" onClick={() => deleteProduct(product.id)} aria-label={`Delete ${product.name}`}>
+                              <Trash2 size={15} />
+                            </button>
+                          </div>
                         </div>
                       </td>
                     </tr>
-                  ))}
+                    );
+                  })}
                 </tbody>
               </table>
             </div>

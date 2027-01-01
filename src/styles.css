@@ -5239,3 +5239,25 @@ tr:last-child td {
   .storefront .coverflow-stage { aspect-ratio: 1 / 1; }
   .storefront .coverflow-filmstrip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+/* Private admin product shortcuts: keep both destinations beside Edit/Delete. */
+.product-row-actions { display: grid; gap: 8px; }
+.product-row-links { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.product-row-links :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 6px 9px;
+  border: 1px solid #d5dde2;
+  border-radius: 8px;
+  color: #176c61;
+  background: #fff;
+  font-size: .78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.product-row-links a:hover { background: #e9f8f3; border-color: #176c61; }
+.product-row-links button:disabled { color: #6b7280; background: #f1f5f9; opacity: 1; cursor: not-allowed; }
