@@ -5,6 +5,7 @@
 - Treat the explicitly saved product photo gallery as authoritative; do not append stale library images. Preserve existing images and variation order, and retain listing videos.
 - Replace signup forms with a confirmation only after the contact API confirms success; preserve entered information on failure and prevent duplicate submits.
 - Hide the public administrator sign-in link; the protected direct dashboard route and authenticated admin navigation remain available.
+- Add private admin product-table shortcuts for the saved supplier URL and public storefront detail page. Disable unavailable links without changing publication status.
 
 ## v1.26.1 — PR24 review hardening (candidate, not deployed)
 - Add independent CI, hardened production start, explicit tax gating, scoped upload limits, paid-stock shortage alerts/holds, owner refund runbook, and catalog/admin separation.
