@@ -87,3 +87,16 @@ export function adminProductLinks(product: { id: string; aliexpressSearchUrl?: s
     storefrontHref: published && product.id.trim() ? "#product/" + encodeURIComponent(product.id) : null,
   };
 }
+
+// Store updates must stay retryable unless the server confirms persistence.
+export async function requirePersistedContact(response: Pick<Response, "ok" | "json">): Promise<void> {
+  const result = await response.json().catch(() => null);
+  if (!response.ok || result?.ok !== true) {
+    throw new Error("Could not confirm your subscription. Please try again.");
+  }
+}
+
+export async function confirmLeadAfterSave(persist: () => Promise<void>, confirm: () => void): Promise<void> {
+  await persist();
+  confirm();
+}
