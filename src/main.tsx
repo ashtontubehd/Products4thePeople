@@ -148,7 +148,7 @@ import {
 import { resolveProductImageUrls } from "./lib/productImages";
 import { consumerCopy, requiresSafetyReview } from "./lib/catalogCopy";
 import { selectCatalog, splitCartKey, hasRequiredOptions } from "./lib/storefrontSafety";
-import { parsePricingPolicy, parseCartStorage, chooseCheckoutStorefront, cartQuantityLimit, cartEstimates, selectedOptionLabels, adminProductLinks, type PricingPolicy } from "./lib/storefrontUX";
+import { parsePricingPolicy, parseCartStorage, chooseCheckoutStorefront, cartQuantityLimit, cartEstimates, selectedOptionLabels, adminProductLinks, requirePersistedContact, confirmLeadAfterSave, type PricingPolicy } from "./lib/storefrontUX";
 import { isCatalogIllustration } from "./lib/catalogIllustrations";
 import "./styles.css";
 
@@ -1502,8 +1502,7 @@ function App() {
           couponCode: lead.couponCode || "",
         }),
       });
-      const result = await response.json().catch(() => null);
-      if (!response.ok || result?.ok !== true) throw new Error("Could not confirm your subscription. Please try again.");
+      await requirePersistedContact(response);
       setMarketingLeads((current) => upsertMarketingLead(current, { ...lead, email: normalizedEmail }));
       if (view === "admin" && isAdminAuthed) {
         const contactResponse = await getContacts().catch(() => null);
@@ -5945,7 +5944,7 @@ function Storefront({
     leadCaptureLock.current = true;
     setLeadCapturePending(true);
     try {
-      await onCaptureLead({
+      await confirmLeadAfterSave(() => onCaptureLead({
         email: leadContactEmail,
         name: leadName,
         source,
@@ -5954,8 +5953,7 @@ function Storefront({
         phone: cleanPhone || undefined,
         wantsSms: wantsSms || undefined,
         couponCode,
-      });
-      markLeadJoined();
+      }), markLeadJoined);
       triggerTrack("email_capture");
       return true;
     } catch {
